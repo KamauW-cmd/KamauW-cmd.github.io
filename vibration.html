@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibrations of a home-run ball | Kamau Waiganjo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<nav><div class="wrap"><a class="home" href="index.html"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path fill="#c99a2e" d="M-1.6-11h3.2l.6 2.6 2.3 1 2.3-1.4 2.3 2.3-1.4 2.3 1 2.3 2.6.6v3.2l-2.6.6-1 2.3 1.4 2.3-2.3 2.3-2.3-1.4-2.3 1-.6 2.6h-3.2l-.6-2.6-2.3-1-2.3 1.4-2.3-2.3 1.4-2.3-1-2.3-2.6-.6v-3.2l2.6-.6 1-2.3-1.4-2.3 2.3-2.3 2.3 1.4 2.3-1z"/><circle r="3.4" fill="var(--bg)"/></svg>Kamau Waiganjo</a><a class="l" href="index.html#projects" aria-current="page">Projects</a><a class="l" href="index.html#about">About</a><a class="l" href="index.html#experience">Experience</a><a class="l" href="#contact">Contact</a><a class="cv" href="resume.html">Résumé</a></div></nav>
+<header class="hero phero band"><div class="wrap">
+<div class="ptxt"><a class="crumb" href="index.html#projects">← All projects</a>
+<h1 class="ptitle">Vibrations of a home-run ball</h1>
+<p class="lead">FEM and laser vibrometry of wood and aluminum bats to explain the sting of a mishit.</p>
+</div>
+<div class="part" aria-hidden="true"><svg viewBox="0 0 200 120"><rect x="14" y="44" width="14" height="32" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="M28 56 C60 54 80 56 104 50 C130 44 150 38 184 30 L186 46 C150 56 130 64 104 66 C80 68 60 66 28 64Z" fill="var(--brass)"/><path d="M28 60 C80 60 120 80 186 92" stroke="var(--alt)" stroke-width="2" stroke-dasharray="4 4" fill="none"/><path d="M28 60h160" stroke="var(--ink)" stroke-dasharray="14 4 3 4" opacity=".6"/></svg></div>
+<div class="kpis"><div class="kpi"><b>&lt;1%</b><small>Error on half the measured modes</small></div><div class="kpi"><b>73.2 GPa</b><small>Aluminum bat modulus, fitted</small></div><div class="kpi"><b>12.1 GPa</b><small>Wood modulus, transverse</small></div><div class="kpi"><b>~130</b><small>Nodes in the taper at convergence</small></div></div>
+</div></header>
+<section class="band skillband" aria-labelledby="sk"><div class="wrap"><h2 id="sk">Skills built</h2><div class="skills"><div class="skill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M5 9l14 11M19 9L5 20M12 4v16"/></svg><div><b>Finite element method</b><span>Assembled Euler-Bernoulli mass and stiffness matrices and solved the eigenproblem.</span></div></div>
+<div class="skill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0"/></svg><div><b>Experimental modal analysis</b><span>Measured bat response with a laser vibrometer under fixed-free conditions.</span></div></div>
+<div class="skill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2"/></svg><div><b>Signal processing</b><span>Picked natural frequencies from FFT magnitude spectra.</span></div></div>
+<div class="skill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><div><b>Model fitting</b><span>Tuned Young's modulus by minimising mean squared error against test data.</span></div></div>
+<div class="skill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><div><b>MATLAB data pipeline</b><span>Wrote a parser that cleaned raw vibrometer files and extracted time and velocity data.</span></div></div></div></div></section>
+<section class="band" aria-labelledby="wk"><div class="wrap"><h2 id="wk" style="margin-bottom:24px">The work</h2>
+<div class="card"><div class="batfig"><svg id="batSvg" role="img" aria-label="Bat clamped at the grip oscillating in its selected bending mode"></svg></div>
+<div class="ctl"><span>Bending mode</span><button data-mode="0" aria-pressed="true">Mode 1</button><button data-mode="1" aria-pressed="false">Mode 2</button><button data-mode="2" aria-pressed="false">Mode 3</button><span style="margin-left:12px">Bat</span><button data-bat="wood" aria-pressed="true">Wood</button><button data-bat="al" aria-pressed="false">Aluminum</button></div>
+<div class="readout" aria-live="polite"><div><small>Measured</small><b id="rMeas">16.0 Hz</b></div><div><small>FEM model</small><b id="rFem">14.96 Hz</b></div><div><small>Error</small><b id="rErr">6.6%</b></div></div>
+<p class="cap">True cantilever mode shapes, motion slowed for viewing. Transverse values shown for the wooden bat.</p></div>
+<div class="cols" style="margin-top:36px"><div class="prose">
+<h3>The question</h3><p>Players feel a sting when they miss the sweet spot, and that same vibration costs distance. I set out to find how material and geometry shape a bat's bending modes, and whether that helps explain why Major League Baseball requires solid wood.</p>
+<h3>Model</h3><ul class="pts"><li>Each bat split into knob, grip, taper and barrel; Euler-Bernoulli beam elements with three DOF per node (u, v, φ).</li><li>Fixed at the grip, free at the barrel. Wood is solid; the aluminum bat has a 2 mm wall.</li><li>Densities from measured mass and volume: 691 kg/m³ wood, 5245 kg/m³ aluminum composite.</li><li>Convergence study until frequencies changed by less than 1% (64 to 130 nodes per section).</li></ul>
+<h3>Experiment</h3><ul class="pts"><li>Bats clamped at the handle and struck at each end, top and side, with velocity recorded by laser vibrometer.</li><li>MATLAB parser for the raw files, FFT peaks for the first two modes, then MSE fit of Young's modulus.</li><li>Wood is orthotropic, so it needed separate axial (10.6 GPa) and transverse (12.1 GPa) moduli.</li></ul>
+<h3>What I found</h3><p>The wooden bat has lower natural frequencies and likely more damping, which fits its preferred feel. The aluminum bat is stiffer with higher frequencies, consistent with its different performance and league restrictions.</p>
+</div><div>
+<div class="scroll"><table class="data"><thead><tr><th>Mode</th><th class="l">Bat, direction</th><th>Measured Hz</th><th>FEM Hz</th><th>Error</th></tr></thead><tbody>
+<tr><td>1</td><td class="l">Wood, axial</td><td>15.23</td><td>14.0</td><td>8.1%</td></tr><tr><td>2</td><td class="l">Wood, axial</td><td>222.07</td><td>221.3</td><td>0.35%</td></tr><tr><td>1</td><td class="l">Wood, transverse</td><td>16.02</td><td>14.96</td><td>6.6%</td></tr><tr><td>2</td><td class="l">Wood, transverse</td><td>236.37</td><td>236.4</td><td>0.44%</td></tr><tr><td>1</td><td class="l">Aluminum</td><td>20.51</td><td>23.63</td><td>15%</td></tr><tr><td>2</td><td class="l">Aluminum</td><td>295.3</td><td>295.3</td><td>0.008%</td></tr></tbody></table></div>
+<h3 style="margin:26px 0 10px">Bending mode shapes from the FEM</h3>
+<div class="phs"><figure class="shot" style="grid-column:1/-1"><a href="images/bending-mode-shapes-wooden-bat-axial-direction.png" target="_blank" rel="noopener"><img src="images/bending-mode-shapes-wooden-bat-axial-direction.png" alt="Bending mode shapes, wooden bat, axial direction" loading="lazy"></a><figcaption>Bending mode shapes, wooden bat, axial direction</figcaption></figure><figure class="shot" style="grid-column:1/-1"><a href="images/bending-mode-shapes-wooden-bat-transverse-direction.png" target="_blank" rel="noopener"><img src="images/bending-mode-shapes-wooden-bat-transverse-direction.png" alt="Bending mode shapes, wooden bat, transverse direction" loading="lazy"></a><figcaption>Bending mode shapes, wooden bat, transverse direction</figcaption></figure><figure class="shot" style="grid-column:1/-1"><a href="images/bending-mode-shapes-aluminum-bat.png" target="_blank" rel="noopener"><img src="images/bending-mode-shapes-aluminum-bat.png" alt="Bending mode shapes, aluminum bat" loading="lazy"></a><figcaption>Bending mode shapes, aluminum bat</figcaption></figure></div>
+<h3 style="margin:26px 0 10px">Convergence and measured response</h3>
+<div class="phs"><figure class="shot" style="grid-column:1/-1"><a href="images/frequency-convergence-first-two-modes-of-each-bat.png" target="_blank" rel="noopener"><img src="images/frequency-convergence-first-two-modes-of-each-bat.png" alt="Frequency convergence, first two modes of each bat" loading="lazy"></a><figcaption>Frequency convergence, first two modes of each bat</figcaption></figure><figure class="shot" style="grid-column:1/-1"><a href="images/frequency-response-wooden-bat-struck-on-top-at-the-barrel.png" target="_blank" rel="noopener"><img src="images/frequency-response-wooden-bat-struck-on-top-at-the-barrel.png" alt="Frequency response, wooden bat struck on top at the barrel" loading="lazy"></a><figcaption>Frequency response, wooden bat struck on top at the barrel</figcaption></figure><figure class="shot" style="grid-column:1/-1"><a href="images/frequency-response-aluminum-bat-struck-on-top-at-the-barrel.png" target="_blank" rel="noopener"><img src="images/frequency-response-aluminum-bat-struck-on-top-at-the-barrel.png" alt="Frequency response, aluminum bat struck on top at the barrel" loading="lazy"></a><figcaption>Frequency response, aluminum bat struck on top at the barrel</figcaption></figure></div>
+</div></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap next">
+<a href="cta.html"><small>Previous project</small><b>Campus map and CTA bus tracker</b></a>
+<a href="gearbox.html"><small>Next project</small><b>Two-stage gearbox: shaft, gear and bearing design</b></a>
+</div></section>
+<footer class="band" id="contact"><div class="wrap">
+  <div><h2>Let's talk engineering.</h2><p>Open to mechanical, aerospace and simulation roles.</p></div>
+  <div><p><a href="mailto:KamauWaiganjo2027@u.northwestern.edu">KamauWaiganjo2027@u.northwestern.edu</a><br>(773) 953-0061<br><a href="https://www.linkedin.com/in/kamau-waiganjo">linkedin.com/in/kamau-waiganjo</a></p></div>
+</div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

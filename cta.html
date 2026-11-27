@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus map and CTA bus tracker | Kamau Waiganjo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<nav><div class="wrap"><a class="home" href="index.html"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path fill="#c99a2e" d="M-1.6-11h3.2l.6 2.6 2.3 1 2.3-1.4 2.3 2.3-1.4 2.3 1 2.3 2.6.6v3.2l-2.6.6-1 2.3 1.4 2.3-2.3 2.3-2.3-1.4-2.3 1-.6 2.6h-3.2l-.6-2.6-2.3-1-2.3 1.4-2.3-2.3 1.4-2.3-1-2.3-2.6-.6v-3.2l2.6-.6 1-2.3-1.4-2.3 2.3-2.3 2.3 1.4 2.3-1z"/><circle r="3.4" fill="var(--bg)"/></svg>Kamau Waiganjo</a><a class="l" href="index.html#projects" aria-current="page">Projects</a><a class="l" href="index.html#about">About</a><a class="l" href="index.html#experience">Experience</a><a class="l" href="#contact">Contact</a><a class="cv" href="resume.html">Résumé</a></div></nav>
+<header class="hero phero band"><div class="wrap">
+<div class="ptxt"><a class="crumb" href="index.html#projects">← All projects</a>
+<h1 class="ptitle">Campus map and CTA bus tracker</h1>
+<p class="lead">An OpenStreetMap app for the Evanston campus with live CTA bus arrival predictions, in C++.</p>
+</div>
+<div class="part" aria-hidden="true"><svg viewBox="0 0 200 120"><path d="M70 22v92" stroke="var(--ink)" stroke-width="5"/><rect x="40" y="10" width="60" height="34" rx="4" fill="var(--brass)"/><path d="M52 22h36M52 32h24" stroke="var(--panel)" stroke-width="4"/><rect x="108" y="40" width="70" height="56" rx="6" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M118 56h40M118 68h50M118 80h30" stroke="var(--ink)" stroke-width="3"/><circle cx="168" cy="80" r="4" fill="var(--alt)"/></svg></div>
+<div class="kpis"><div class="kpi"><b>1000s</b><small>OSM nodes parsed from XML</small></div><div class="kpi"><b>2</b><small>Nearest stops per building, north and south</small></div><div class="kpi"><b>1</b><small>Live web API integrated</small></div></div>
+</div></header>
+<section class="band skillband" aria-labelledby="sk"><div class="wrap"><h2 id="sk">Skills built</h2><div class="skills"><div class="skill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><div><b>Object-oriented C++</b><span>Classes for nodes, buildings, footways and amenities, with inheritance to share code.</span></div></div>
+<div class="skill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M4 20l9-9M13 11h5M13 11V6"/></svg><div><b>Data structures and STL</b><span>Moved node storage to a map and replaced nested loops with STL algorithms.</span></div></div>
+<div class="skill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 11l7.4-3.8M8.3 13l7.4 3.8"/></svg><div><b>Web APIs</b><span>Called the CTA Bus Tracker with libcurl and parsed JSON predictions.</span></div></div>
+<div class="skill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><div><b>Geospatial computing</b><span>Computed great-circle distances to find the nearest fast food and bus stops.</span></div></div>
+<div class="skill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><div><b>Robust error handling</b><span>Handled missing predictions and failed requests without crashing.</span></div></div></div></div></section>
+<section class="band" aria-labelledby="wk"><div class="wrap"><h2 id="wk" style="margin-bottom:24px">The work</h2>
+<div class="cols"><div class="prose">
+<h3>What it does</h3><p>The app loads Northwestern's campus OpenStreetMap export and answers practical questions: what is in a building, where the nearest fast food is, and when the next bus will reach the closest stop.</p>
+<h3>How I built it</h3><ul class="pts"><li>Parsed nodes and ways from the OSM XML with TinyXML into C++ classes.</li><li>Refactored nodes from a vector to a map for fast lookup by id.</li><li>Used inheritance to remove duplicated code between buildings and amenities.</li><li>Added an f command that finds the nearest fast food from each building's centroid.</li><li>Loaded CTA stops, found the nearest northbound and southbound stop for any building, and called the CTA Bus Tracker API with libcurl, parsing JSON into arrival predictions.</li></ul>
+</div><div>
+<div class="ctl" style="margin:0 0 12px" role="group" aria-label="Building to look up" id="ctaPick"><span>Run the b command for</span></div>
+<div class="term"><div class="tb"><span>Program output</span><span id="ctaCmd">&gt; b Mudd</span></div><div class="out" id="ctaOut" aria-live="polite" style="height:auto;min-height:190px"></div></div>
+<p class="cap">A replica of what the program prints in the terminal; that text output is the whole interface. Arrival times here are sample values, not live CTA data.</p>
+</div></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap next">
+<a href="debugger.html"><small>Previous project</small><b>nuPython debugger and interpreter</b></a>
+<a href="vibration.html"><small>Next project</small><b>Vibrations of a home-run ball</b></a>
+</div></section>
+<footer class="band" id="contact"><div class="wrap">
+  <div><h2>Let's talk engineering.</h2><p>Open to mechanical, aerospace and simulation roles.</p></div>
+  <div><p><a href="mailto:KamauWaiganjo2027@u.northwestern.edu">KamauWaiganjo2027@u.northwestern.edu</a><br>(773) 953-0061<br><a href="https://www.linkedin.com/in/kamau-waiganjo">linkedin.com/in/kamau-waiganjo</a></p></div>
+</div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

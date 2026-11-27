@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nuPython debugger and interpreter | Kamau Waiganjo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<nav><div class="wrap"><a class="home" href="index.html"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path fill="#c99a2e" d="M-1.6-11h3.2l.6 2.6 2.3 1 2.3-1.4 2.3 2.3-1.4 2.3 1 2.3 2.6.6v3.2l-2.6.6-1 2.3 1.4 2.3-2.3 2.3-2.3-1.4-2.3 1-.6 2.6h-3.2l-.6-2.6-2.3-1-2.3 1.4-2.3-2.3 1.4-2.3-1-2.3-2.6-.6v-3.2l2.6-.6 1-2.3-1.4-2.3 2.3-2.3 2.3 1.4 2.3-1z"/><circle r="3.4" fill="var(--bg)"/></svg>Kamau Waiganjo</a><a class="l" href="index.html#projects" aria-current="page">Projects</a><a class="l" href="index.html#about">About</a><a class="l" href="index.html#experience">Experience</a><a class="l" href="#contact">Contact</a><a class="cv" href="resume.html">Résumé</a></div></nav>
+<header class="hero phero band"><div class="wrap">
+<div class="ptxt"><a class="crumb" href="index.html#projects">← All projects</a>
+<h1 class="ptitle">nuPython debugger and interpreter</h1>
+<p class="lead">A gdb-style debugger, memory module and executor for a subset of Python, in C and C++.</p>
+</div>
+<div class="part" aria-hidden="true"><svg viewBox="0 0 200 120"><rect x="30" y="14" width="140" height="92" rx="8" fill="none" stroke="var(--brass)" stroke-width="3"/><path d="M30 30h140" stroke="var(--brass)" stroke-width="2"/><circle cx="48" cy="48" r="4" fill="var(--alt)"/><path d="M60 48h62M60 62h84M60 76h50M60 90h70" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><rect x="56" y="55" width="92" height="14" rx="2" fill="var(--ink)" opacity=".18"/></svg></div>
+<div class="kpis"><div class="kpi"><b>10</b><small>Debugger commands</small></div><div class="kpi"><b>12</b><small>RAM module functions</small></div><div class="kpi"><b>0</b><small>Memory leaks under Valgrind</small></div><div class="kpi"><b>6</b><small>Value types supported</small></div></div>
+</div></header>
+<section class="band skillband" aria-labelledby="sk"><div class="wrap"><h2 id="sk">Skills built</h2><div class="skills"><div class="skill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><div><b>C and C++ programming</b><span>Wrote the debugger in C++ and the RAM module and executor in C.</span></div></div>
+<div class="skill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="1"/><path d="M8 6V3M12 6V3M16 6V3M8 21v-3M12 21v-3M16 21v-3"/></svg><div><b>Memory management</b><span>Built a dynamically resizing memory with no leaks, checked with Valgrind.</span></div></div>
+<div class="skill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/></svg><div><b>Unit testing</b><span>Designed a Google Test suite against the RAM module specification.</span></div></div>
+<div class="skill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M4 20l9-9M13 11h5M13 11V6"/></svg><div><b>Interpreter design</b><span>Walked parser program graphs to step, break and execute statements.</span></div></div>
+<div class="skill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.5 2.7-6 6-6s6 2.5 6 6M14 20c0-2.6 1.4-4.6 3-4.6s4 1.8 4 4.6"/></svg><div><b>Professional workflow</b><span>Worked in Docker with Git version control, as on a software team.</span></div></div></div></div></section>
+<section class="band" aria-labelledby="wk"><div class="wrap"><h2 id="wk" style="margin-bottom:24px">The work</h2>
+<div class="cols"><div class="prose">
+<h3>What it does</h3><p>Given a nuPython program, a programmer can load it, step through it line by line, set breakpoints, run to them, and inspect variables and memory, like gdb for C.</p>
+<h3>Three parts</h3><ul class="pts"><li><b>Debugger (C++).</b> Commands s, r, b, rb, lb, p, sm, ss, w and q, driven over the program graph from the nuPython parser.</li><li><b>RAM module (C).</b> Twelve functions for a dynamically resizing memory of typed values: int, real, string, boolean, pointer and None. Implemented to a header spec I could not change, with no leaks, plus my own Google Test unit tests.</li><li><b>Executor (C).</b> Runs straight-line code: assignments, binary expressions and calls to input(), int(), float() and print(), reporting semantic errors with line numbers.</li></ul>
+<h3>Why it matters to a mechanical engineer</h3><p>The same habits carry into engineering software: tight specs, careful memory handling, and tests that prove each function before integration.</p>
+</div><div>
+<div class="term"><div class="tb"><span>nuPython debugger</span><span>Click a line to toggle a breakpoint</span></div>
+<div class="dbg"><div class="code" id="code"></div><div class="mem"><table><thead><tr><th>addr</th><th>name</th><th>type</th><th>value</th></tr></thead><tbody id="mem"></tbody></table></div></div>
+<div class="out" id="out" aria-live="polite"></div>
+<form class="prompt" id="dbgForm"><span>&gt;</span><input id="dbgIn" autocomplete="off" spellcheck="false" aria-label="Debugger command" placeholder="s, r, w, b 5, rb 5, lb, p x, sm, ss, h"></form></div>
+<div class="ctl"><button data-cmd="s">s  Step</button><button data-cmd="r">r  Run</button><button data-cmd="ss">ss  State</button><button data-cmd="reset">Reset</button></div>
+<p class="cap">A working replica of the command set. The sample program reads x = 2 as its input.</p>
+</div></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap next">
+<a href="jack.html"><small>Previous project</small><b>Jack in a shaking cup</b></a>
+<a href="cta.html"><small>Next project</small><b>Campus map and CTA bus tracker</b></a>
+</div></section>
+<footer class="band" id="contact"><div class="wrap">
+  <div><h2>Let's talk engineering.</h2><p>Open to mechanical, aerospace and simulation roles.</p></div>
+  <div><p><a href="mailto:KamauWaiganjo2027@u.northwestern.edu">KamauWaiganjo2027@u.northwestern.edu</a><br>(773) 953-0061<br><a href="https://www.linkedin.com/in/kamau-waiganjo">linkedin.com/in/kamau-waiganjo</a></p></div>
+</div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
