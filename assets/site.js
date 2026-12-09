@@ -204,6 +204,29 @@ if(dls.length&&window.claude&&typeof window.claude.use==='function'){
   }).catch(()=>{});
 }
 
+/* ---------- Gray-Scott live simulation (explicit Euler, zero-flux) ---------- */
+const gc=$('gsCv');
+if(gc){
+  const N=80,Du=0.16,Dv=0.08,F=0.035,K=0.060,dt=0.5;
+  let u,v,t,spf=10,run=!reduce;
+  const g=gc.getContext('2d'),img=g.createImageData(N,N);
+  const seed=()=>{u=new Float32Array(N*N).fill(1);v=new Float32Array(N*N);t=0;let s=42;const r=()=>{s=s*16807%2147483647;return s/2147483647};
+    for(let y=36;y<44;y++)for(let x=36;x<44;x++){u[y*N+x]=0.5+0.01*(r()*2-1);v[y*N+x]=0.25+0.01*(r()*2-1)}};
+  const nu=new Float32Array(N*N),nv=new Float32Array(N*N);
+  const step=()=>{for(let y=0;y<N;y++){const ym=y?y-1:0,yp=y<N-1?y+1:N-1;for(let x=0;x<N;x++){const xm=x?x-1:0,xp=x<N-1?x+1:N-1,i=y*N+x;
+      const lu=u[ym*N+x]+u[yp*N+x]+u[y*N+xm]+u[y*N+xp]-4*u[i],lv=v[ym*N+x]+v[yp*N+x]+v[y*N+xm]+v[y*N+xp]-4*v[i],r=u[i]*v[i]*v[i];
+      nu[i]=u[i]+dt*(Du*lu-r+F*(1-u[i]));nv[i]=v[i]+dt*(Dv*lv+r-(F+K)*v[i]);}}u.set(nu);v.set(nv);t+=dt;};
+  const jet=c=>{c=Math.max(0,Math.min(1,c));const f=a=>Math.max(0,Math.min(1,1.5-Math.abs(4*c-a)));return [f(3)*255,f(2)*255,f(1)*255]};
+  const draw=()=>{let m=0;for(let i=0;i<N*N;i++){const[r,gg,bb]=jet(v[i]/0.35);const o=i*4;img.data[o]=r;img.data[o+1]=gg;img.data[o+2]=bb;img.data[o+3]=255;if(v[i]>m)m=v[i]}
+    const y0=N-1;const flip=new ImageData(N,N);for(let y=0;y<N;y++)flip.data.set(img.data.subarray((y0-y)*N*4,(y0-y+1)*N*4),y*N*4);
+    g.putImageData(flip,0,0);$('gsT').textContent=Math.round(t);$('gsMax').textContent=m.toFixed(2);};
+  seed();if(reduce){for(let i=0;i<5000;i++)step();}draw();
+  anims.push(()=>{if(!run)return;for(let i=0;i<spf&&t<5000;i++)step();if(t>=5000){run=false;$('gsPlay').textContent='Play';$('gsPlay').setAttribute('aria-pressed','false')}draw();});
+  $('gsPlay').addEventListener('click',e=>{if(t>=5000)seed();run=!run;e.currentTarget.textContent=run?'Pause':'Play';e.currentTarget.setAttribute('aria-pressed',run)});
+  $('gsReset').addEventListener('click',()=>{seed();run=true;$('gsPlay').textContent='Pause';$('gsPlay').setAttribute('aria-pressed','true');draw()});
+  document.querySelectorAll('[data-gs]').forEach(bt=>bt.addEventListener('click',()=>{spf=+bt.dataset.gs;document.querySelectorAll('[data-gs]').forEach(o=>o.setAttribute('aria-pressed',o===bt))}));
+}
+
 /* hoop animation: freeze on the swish for reduced motion */
 if(reduce)document.querySelectorAll('svg.hoopanim').forEach(s=>{try{s.pauseAnimations();s.setCurrentTime(2.0)}catch(e){}});
 
